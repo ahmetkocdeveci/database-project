@@ -36,6 +36,20 @@ BEGIN
           AND ss.OturumID = @OturumID
     ) SET @Sonuc = 0;
 
+    -- Bir günde en fazla 4 oturumda görev alabilir (Kriter 6)
+    IF @Sonuc = 1
+    BEGIN
+        DECLARE @GunlukGorev INT = 0;
+        SELECT @GunlukGorev = COUNT(*)
+        FROM Gozetmen_Atamalari ga
+        INNER JOIN Sinav_Salonlari ss ON ga.SinavSalonID = ss.AtamaID
+        WHERE ga.PersonelID = @PersonelID
+          AND ss.Tarih = @Tarih;
+
+        IF @GunlukGorev >= 4
+            SET @Sonuc = 0;
+    END;
+
     RETURN @Sonuc;
 END;
 GO
@@ -44,7 +58,7 @@ PRINT 'UDF fn_PersonelMusaitMi oluşturuldu.';
 GO
 
 -- ============================================================
--- UDF 2: Arka arkaya oturum sayısını hesapla (max 3 kural)
+-- UDF 2: Arka arkaya oturum sayısını hesapla (max 3 kuralı için)
 -- ============================================================
 CREATE OR ALTER FUNCTION fn_ArkaArkaOturumSayisi (
     @PersonelID INT,
@@ -54,7 +68,7 @@ CREATE OR ALTER FUNCTION fn_ArkaArkaOturumSayisi (
 RETURNS INT
 AS
 BEGIN
-    DECLARE @SiradakiOturum INT = @OturumID;
+    DECLARE @SiradakiOturum INT = @OturumID - 1;
     DECLARE @Sayac INT = 0;
 
     -- Önceki oturumları say (geriye doğru)
@@ -64,7 +78,6 @@ BEGIN
             SELECT 1
             FROM Gozetmen_Atamalari ga
             INNER JOIN Sinav_Salonlari ss ON ga.SinavSalonID = ss.AtamaID
-            INNER JOIN Oturumlar o ON ss.OturumID = o.OturumID
             WHERE ga.PersonelID = @PersonelID
               AND ss.Tarih = @Tarih
               AND ss.OturumID = @SiradakiOturum

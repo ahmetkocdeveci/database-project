@@ -59,7 +59,9 @@ BEGIN
         -- Sınavı ekle
         INSERT INTO Sinavlar (DersID, Tarih, OturumID)
         VALUES (@DersID, @Tarih, @OturumID);
-        SET @SinavID = SCOPE_IDENTITY();
+        
+        SELECT @SinavID = SinavID FROM Sinavlar 
+        WHERE DersID = @DersID AND Tarih = @Tarih AND OturumID = @OturumID;
 
         -- Optimal salon listesini bul (UDF kullan)
         DECLARE @KatOneri INT = NULL;

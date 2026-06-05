@@ -7,115 +7,130 @@ import { ref, computed, onMounted } from 'vue'
 
 // Bolumler
 const bolumler = ref([
-  { id: 1, kod: 'BMU', ad: 'Bilgisayar Mühendisliği' },
-  { id: 2, kod: 'EMU', ad: 'Elektrik-Elektronik Mühendisliği' },
-  { id: 3, kod: 'MMU', ad: 'Makine Mühendisliği' },
-  { id: 4, kod: 'YMU', ad: 'Yazılım Mühendisliği' },
-  { id: 5, kod: 'ENM', ad: 'Endüstri Mühendisliği' }
+  { id: 1, kod: 'YMU', ad: 'Yazılım Mühendisliği' },
+  { id: 2, kod: 'ELM', ad: 'Elektrik Mühendisliği' },
+  { id: 3, kod: 'MKM', ad: 'Makine Mühendisliği' },
+  { id: 4, kod: 'MKT', ad: 'Mekatronik Mühendisliği' },
+  { id: 5, kod: 'ESM', ad: 'Enerji Sistemleri Mühendisliği' }
 ])
 
 // Oturumlar (Slots)
 const oturumlar = ref([
-  { id: 1, kod: 'OTR-1', tanim: 'Sabah 1. Oturum', baslangic: '09:00', bitis: '10:30' },
-  { id: 2, kod: 'OTR-2', tanim: 'Sabah 2. Oturum', baslangic: '11:00', bitis: '12:30' },
-  { id: 3, kod: 'OTR-3', tanim: 'Öğleden Sonra 1. Oturum', baslangic: '13:30', bitis: '15:00' },
-  { id: 4, kod: 'OTR-4', tanim: 'Öğleden Sonra 2. Oturum', baslangic: '15:30', bitis: '17:00' },
-  { id: 5, kod: 'OTR-5', tanim: 'Akşam Oturumu', baslangic: '17:30', bitis: '19:00' }
+  { id: 1, kod: 'OTR-1', tanim: 'Sabah-1', baslangic: '09:00', bitis: '10:00' },
+  { id: 2, kod: 'OTR-2', tanim: 'Sabah-2', baslangic: '10:30', bitis: '11:30' },
+  { id: 3, kod: 'OTR-3', tanim: 'Öğle', baslangic: '12:00', bitis: '13:00' },
+  { id: 4, kod: 'OTR-4', tanim: 'Öğleden Sonra-1', baslangic: '13:45', bitis: '14:45' },
+  { id: 5, kod: 'OTR-5', tanim: 'Öğleden Sonra-2', baslangic: '15:15', bitis: '16:30' }
 ])
 
 // Derslikler (Classrooms)
 const derslikler = ref([
-  { id: 1, kod: 'AMF-1', ad: 'Amfi-1 (Ana Bina)', kat: 0, kapasite: 120, tip: 'Amfi', aktif: true },
-  { id: 2, kod: 'AMF-2', ad: 'Amfi-2 (Ana Bina)', kat: 0, kapasite: 100, tip: 'Amfi', aktif: true },
-  { id: 3, kod: 'Z-01', ad: 'Z Blok Sınıf 01', kat: 0, kapasite: 60, tip: 'Sinif', aktif: true },
-  { id: 4, kod: 'Z-02', ad: 'Z Blok Sınıf 02', kat: 0, kapasite: 60, tip: 'Sinif', aktif: true },
-  { id: 5, kod: 'Z-03', ad: 'Z Blok Sınıf 03', kat: 0, kapasite: 50, tip: 'Sinif', aktif: true },
-  { id: 6, kod: 'A-101', ad: 'A Blok 1.Kat - 101', kat: 1, kapasite: 60, tip: 'Sinif', aktif: true },
-  { id: 7, kod: 'A-102', ad: 'A Blok 1.Kat - 102', kat: 1, kapasite: 60, tip: 'Sinif', aktif: true },
-  { id: 8, kod: 'A-201', ad: 'A Blok 2.Kat - 201', kat: 2, kapasite: 45, tip: 'Sinif', aktif: true },
-  { id: 9, kod: 'LAB-01', ad: 'Bilgisayar Laboratuvarı', kat: 1, kapasite: 30, tip: 'Lab', aktif: true },
-  { id: 10, kod: 'LAB-02', ad: 'Elektronik Laboratuvarı', kat: 1, kapasite: 30, tip: 'Lab', aktif: true }
+  // Küçük Sınıflar (36)
+  { id: 1, kod: '205', ad: 'Derslik 205 (Küçük)', kat: 2, kapasite: 36, tip: 'Sinif', aktif: true },
+  { id: 2, kod: '206', ad: 'Derslik 206 (Küçük)', kat: 2, kapasite: 36, tip: 'Sinif', aktif: true },
+  { id: 3, kod: '207', ad: 'Derslik 207 (Küçük)', kat: 2, kapasite: 36, tip: 'Sinif', aktif: true },
+  { id: 4, kod: '208', ad: 'Derslik 208 (Küçük)', kat: 2, kapasite: 36, tip: 'Sinif', aktif: true },
+  { id: 5, kod: '305', ad: 'Derslik 305 (Küçük)', kat: 3, kapasite: 36, tip: 'Sinif', aktif: true },
+  { id: 6, kod: '306', ad: 'Derslik 306 (Küçük)', kat: 3, kapasite: 36, tip: 'Sinif', aktif: true },
+  { id: 7, kod: '307', ad: 'Derslik 307 (Küçük)', kat: 3, kapasite: 36, tip: 'Sinif', aktif: true },
+  { id: 8, kod: '308', ad: 'Derslik 308 (Küçük)', kat: 3, kapasite: 36, tip: 'Sinif', aktif: true },
+  // Orta Sınıflar
+  { id: 9, kod: '309', ad: 'Derslik 309 (Orta - 40)', kat: 3, kapasite: 40, tip: 'Sinif', aktif: true },
+  { id: 10, kod: '311', ad: 'Derslik 311 (Orta - 50)', kat: 3, kapasite: 50, tip: 'Sinif', aktif: true },
+  // Büyük Sınıflar (60)
+  { id: 11, kod: '209', ad: 'Derslik 209 (Büyük)', kat: 2, kapasite: 60, tip: 'Amfi', aktif: true },
+  { id: 12, kod: '210', ad: 'Derslik 210 (Büyük)', kat: 2, kapasite: 60, tip: 'Amfi', aktif: true },
+  { id: 13, kod: '310', ad: 'Derslik 310 (Büyük)', kat: 3, kapasite: 60, tip: 'Amfi', aktif: true },
+  { id: 14, kod: '409', ad: 'Derslik 409 (Büyük)', kat: 4, kapasite: 60, tip: 'Amfi', aktif: true },
+  { id: 15, kod: '410', ad: 'Derslik 410 (Büyük)', kat: 4, kapasite: 60, tip: 'Amfi', aktif: true }
 ])
 
 // Personel (Staff / Gözetmen Havuzu)
 const personel = ref([
-  { id: 1, bolumId: 1, unvan: 'Prof. Dr.', ad: 'Ahmet', soyad: 'Yıldız', email: 'ahmet.yildiz@hfttf.edu.tr', aktif: true },
-  { id: 2, bolumId: 1, unvan: 'Doç. Dr.', ad: 'Mehmet', soyad: 'Kaya', email: 'mehmet.kaya@hfttf.edu.tr', aktif: true },
-  { id: 3, bolumId: 1, unvan: 'Dr. Öğr. Üyesi', ad: 'Zeynep', soyad: 'Çelik', email: 'zeynep.celik@hfttf.edu.tr', aktif: true },
-  { id: 4, bolumId: 1, unvan: 'Arş. Gör.', ad: 'Burak', soyad: 'Demir', email: 'burak.demir@hfttf.edu.tr', aktif: true },
-  { id: 5, bolumId: 2, unvan: 'Prof. Dr.', ad: 'Fatma', soyad: 'Arslan', email: 'fatma.arslan@hfttf.edu.tr', aktif: true },
-  { id: 6, bolumId: 2, unvan: 'Dr. Öğr. Üyesi', ad: 'Ali', soyad: 'Şahin', email: 'ali.sahin@hfttf.edu.tr', aktif: true },
-  { id: 7, bolumId: 2, unvan: 'Arş. Gör.', ad: 'Selin', soyad: 'Güneş', email: 'selin.gunes@hfttf.edu.tr', aktif: true },
-  { id: 8, bolumId: 3, unvan: 'Prof. Dr.', ad: 'Hasan', soyad: 'Öztürk', email: 'hasan.ozturk@hfttf.edu.tr', aktif: true },
-  { id: 9, bolumId: 3, unvan: 'Öğr. Gör.', ad: 'Ayşe', soyad: 'Kurt', email: 'ayse.kurt@hfttf.edu.tr', aktif: true },
-  { id: 10, bolumId: 4, unvan: 'Doç. Dr.', ad: 'Emre', soyad: 'Yılmaz', email: 'emre.yilmaz@hfttf.edu.tr', aktif: true },
-  { id: 11, bolumId: 4, unvan: 'Dr. Öğr. Üyesi', ad: 'Cansu', soyad: 'Polat', email: 'cansu.polat@hfttf.edu.tr', aktif: true },
-  { id: 12, bolumId: 4, unvan: 'Arş. Gör. Dr.', ad: 'Tarık', soyad: 'Aydın', email: 'tarik.aydin@hfttf.edu.tr', aktif: true },
-  { id: 13, bolumId: 5, unvan: 'Öğr. Gör. Dr.', ad: 'Gülşen', soyad: 'Koç', email: 'gulsen.koc@hfttf.edu.tr', aktif: true },
-  { id: 14, bolumId: 5, unvan: 'Arş. Gör.', ad: 'Murat', soyad: 'Doğan', email: 'murat.dogan@hfttf.edu.tr', aktif: true }
+  // YMU (1-6)
+  { id: 1, bolumId: 1, unvan: 'Prof. Dr.', ad: 'Ahmet', soyad: 'Koçdeveci', email: 'ahmet.kocdeveci@hfttf.edu.tr', aktif: true },
+  { id: 2, bolumId: 1, unvan: 'Doç. Dr.', ad: 'Hakan', soyad: 'Işık', email: 'hakan.isik@hfttf.edu.tr', aktif: true },
+  { id: 3, bolumId: 1, unvan: 'Dr. Öğr. Üyesi', ad: 'Merve', soyad: 'Taş', email: 'merve.tas@hfttf.edu.tr', aktif: true },
+  { id: 4, bolumId: 1, unvan: 'Öğr. Gör.', ad: 'Sinan', soyad: 'Yalçın', email: 'sinan.yalcin@hfttf.edu.tr', aktif: true },
+  { id: 5, bolumId: 1, unvan: 'Arş. Gör. Dr.', ad: 'Canan', soyad: 'Demir', email: 'canan.demir@hfttf.edu.tr', aktif: true },
+  { id: 6, bolumId: 1, unvan: 'Arş. Gör.', ad: 'Uğur', soyad: 'Sarı', email: 'ugur.sari@hfttf.edu.tr', aktif: true },
+  // ELM (7-10)
+  { id: 7, bolumId: 2, unvan: 'Prof. Dr.', ad: 'Süleyman', soyad: 'Güneş', email: 'suleyman.gunes@hfttf.edu.tr', aktif: true },
+  { id: 8, bolumId: 2, unvan: 'Dr. Öğr. Üyesi', ad: 'Bülent', soyad: 'Yıldırım', email: 'bulent.yildirim@hfttf.edu.tr', aktif: true },
+  { id: 9, bolumId: 2, unvan: 'Öğr. Gör.', ad: 'Elif', soyad: 'Polat', email: 'elif.polat@hfttf.edu.tr', aktif: true },
+  { id: 10, bolumId: 2, unvan: 'Arş. Gör.', ad: 'Oğuz', soyad: 'Şen', email: 'oguz.sen@hfttf.edu.tr', aktif: true },
+  // MKM (11-14)
+  { id: 11, bolumId: 3, unvan: 'Prof. Dr.', ad: 'Cemil', soyad: 'Yılmaz', email: 'cemil.yilmaz@hfttf.edu.tr', aktif: true },
+  { id: 12, bolumId: 3, unvan: 'Doç. Dr.', ad: 'Zeki', soyad: 'Öztürk', email: 'zeki.ozturk@hfttf.edu.tr', aktif: true },
+  { id: 13, bolumId: 3, unvan: 'Dr. Öğr. Üyesi', ad: 'Deniz', soyad: 'Aksoy', email: 'deniz.aksoy@hfttf.edu.tr', aktif: true },
+  { id: 14, bolumId: 3, unvan: 'Arş. Gör.', ad: 'Mustafa', soyad: 'Kaya', email: 'mustafa.kaya@hfttf.edu.tr', aktif: true },
+  // MKT (15-17)
+  { id: 15, bolumId: 4, unvan: 'Prof. Dr.', ad: 'Murat', soyad: 'Çelik', email: 'murat.celik@hfttf.edu.tr', aktif: true },
+  { id: 16, bolumId: 4, unvan: 'Dr. Öğr. Üyesi', ad: 'Selin', soyad: 'Köse', email: 'selin.kose@hfttf.edu.tr', aktif: true },
+  { id: 17, bolumId: 4, unvan: 'Arş. Gör.', ad: 'Fatih', soyad: 'Aydın', email: 'fatih.aydin@hfttf.edu.tr', aktif: true },
+  // ESM (18-20)
+  { id: 18, bolumId: 5, unvan: 'Prof. Dr.', ad: 'Güler', soyad: 'Arslan', email: 'guler.arslan@hfttf.edu.tr', aktif: true },
+  { id: 19, bolumId: 5, unvan: 'Öğr. Gör. Dr.', ad: 'Kemal', soyad: 'Yurt', email: 'kemal.yurt@hfttf.edu.tr', aktif: true },
+  { id: 20, bolumId: 5, unvan: 'Arş. Gör.', ad: 'Ebru', soyad: 'Doğan', email: 'ebru.dogan@hfttf.edu.tr', aktif: true }
 ])
 
 // Personel Mazeret / Durum
 const personelDurum = ref([
-  { id: 1, personelId: 1, tarih: '2025-06-10', oturumId: null, mazeretTuru: 'Kongre', uygun: false },
-  { id: 2, personelId: 2, tarih: '2025-06-11', oturumId: 1, mazeretTuru: 'Danışmanlık Saati', uygun: false },
-  { id: 3, personelId: 3, tarih: '2025-06-12', oturumId: null, mazeretTuru: 'İzinli', uygun: false },
-  { id: 4, personelId: 5, tarih: '2025-06-10', oturumId: 2, mazeretTuru: 'Danışmanlık Saati', uygun: false }
+  { id: 1, personelId: 1, tarih: '2026-06-10', oturumId: null, mazeretTuru: 'İzinli', uygun: false },
+  { id: 2, personelId: 6, tarih: '2026-06-11', oturumId: 1, mazeretTuru: 'Danışmanlık Saati', uygun: false }
 ])
 
 // Dersler (Yarıyıl ve Kontenjan Bilgisi)
 const dersler = ref([
-  { id: 1, bolumId: 1, dersKodu: 'BMU 1101', ad: 'Matematik I', dersTuru: 'Zorunlu', ogrenciSayisi: 95, yariyil: 1 },
-  { id: 2, bolumId: 1, dersKodu: 'BMU 1103', ad: 'Fizik I', dersTuru: 'Zorunlu', ogrenciSayisi: 90, yariyil: 1 },
-  { id: 3, bolumId: 1, dersKodu: 'BMU 1105', ad: 'Programlamaya Giriş', dersTuru: 'Zorunlu', ogrenciSayisi: 95, yariyil: 1 },
-  { id: 4, bolumId: 1, dersKodu: 'YZM 2126', ad: 'Veritabanı Sistemlerine Giriş', dersTuru: 'Zorunlu', ogrenciSayisi: 132, yariyil: 3 },
-  { id: 5, bolumId: 1, dersKodu: 'BMU 2103', ad: 'Veri Yapıları ve Algoritmalar', dersTuru: 'Zorunlu', ogrenciSayisi: 85, yariyil: 3 },
-  { id: 6, bolumId: 1, dersKodu: 'BMU 2101', ad: 'Ayrık Matematik', dersTuru: 'Zorunlu', ogrenciSayisi: 88, yariyil: 3 },
-  { id: 7, bolumId: 1, dersKodu: 'BMU 3101', ad: 'Yapay Zeka', dersTuru: 'Zorunlu', ogrenciSayisi: 70, yariyil: 5 },
-  { id: 8, bolumId: 1, dersKodu: 'BMU 3103', ad: 'İşletim Sistemleri', dersTuru: 'Zorunlu', ogrenciSayisi: 75, yariyil: 5 },
-  { id: 9, bolumId: 4, dersKodu: 'YMU 2101', ad: 'Nesne Yönelimli Prog.', dersTuru: 'Zorunlu', ogrenciSayisi: 80, yariyil: 3 },
-  { id: 10, bolumId: 4, dersKodu: 'YMU 2103', ad: 'Yazılım Mühendisliği', dersTuru: 'Zorunlu', ogrenciSayisi: 78, yariyil: 3 },
-  { id: 11, bolumId: 2, dersKodu: 'EMU 1201', ad: 'Devre Analizi', dersTuru: 'Zorunlu', ogrenciSayisi: 65, yariyil: 2 },
-  { id: 12, bolumId: 2, dersKodu: 'EMU 1203', ad: 'Elektromanyetik Alan Teorisi', dersTuru: 'Zorunlu', ogrenciSayisi: 60, yariyil: 2 },
-  { id: 13, bolumId: 1, dersKodu: 'BMU 4901', ad: 'Makine Öğrenmesi', dersTuru: 'Seçmeli', ogrenciSayisi: 45, yariyil: 7 },
-  { id: 14, bolumId: 4, dersKodu: 'YMU 4901', ad: 'Mobil Uygulama Geliştirme', dersTuru: 'Seçmeli', ogrenciSayisi: 38, yariyil: 7 }
+  // YMU
+  { id: 1, bolumId: 1, dersKodu: 'YMU 101', ad: 'Algoritma ve Programlama I', dersTuru: 'Zorunlu', ogrenciSayisi: 60, yariyil: 1 },
+  { id: 2, bolumId: 1, dersKodu: 'YMU 201', ad: 'Nesne Yönelimli Programlama', dersTuru: 'Zorunlu', ogrenciSayisi: 80, yariyil: 3 },
+  { id: 3, bolumId: 1, dersKodu: 'YMU 301', ad: 'Yazılım Tasarımı ve Mimarisi', dersTuru: 'Zorunlu', ogrenciSayisi: 150, yariyil: 5 },
+  { id: 4, bolumId: 1, dersKodu: 'YMU 401', ad: 'Bulut Bilişim Teknolojileri', dersTuru: 'Zorunlu', ogrenciSayisi: 50, yariyil: 7 },
+  { id: 5, bolumId: 1, dersKodu: 'YMU 102', ad: 'Algoritma ve Programlama II', dersTuru: 'Zorunlu', ogrenciSayisi: 60, yariyil: 2 },
+  { id: 6, bolumId: 1, dersKodu: 'YZM 2126', ad: 'Veritabanı Sistemlerine Giriş', dersTuru: 'Zorunlu', ogrenciSayisi: 150, yariyil: 4 },
+  { id: 7, bolumId: 1, dersKodu: 'YMU 302', ad: 'Web Uygulama Geliştirme', dersTuru: 'Zorunlu', ogrenciSayisi: 80, yariyil: 6 },
+  { id: 8, bolumId: 1, dersKodu: 'YMU 402', ad: 'Yazılım Kalite Güvencesi ve Test', dersTuru: 'Zorunlu', ogrenciSayisi: 50, yariyil: 8 },
+  { id: 9, bolumId: 1, dersKodu: 'YMU 451', ad: 'Yapay Öğrenmeye Giriş', dersTuru: 'Seçmeli', ogrenciSayisi: 36, yariyil: 7 },
+  // ELM
+  { id: 10, bolumId: 2, dersKodu: 'ELM 101', ad: 'Devre Analizi I', dersTuru: 'Zorunlu', ogrenciSayisi: 150, yariyil: 1 },
+  { id: 11, bolumId: 2, dersKodu: 'ELM 201', ad: 'Elektromanyetik Alan Teorisi', dersTuru: 'Zorunlu', ogrenciSayisi: 60, yariyil: 3 },
+  { id: 12, bolumId: 2, dersKodu: 'ELM 301', ad: 'Sinyaller ve Sistemler', dersTuru: 'Zorunlu', ogrenciSayisi: 80, yariyil: 5 },
+  // MKM
+  { id: 13, bolumId: 3, dersKodu: 'MKM 101', ad: 'Teknik Resim', dersTuru: 'Zorunlu', ogrenciSayisi: 60, yariyil: 1 },
+  { id: 14, bolumId: 3, dersKodu: 'MKM 201', ad: 'Statik', dersTuru: 'Zorunlu', ogrenciSayisi: 80, yariyil: 3 },
+  { id: 15, bolumId: 3, dersKodu: 'MKM 301', ad: 'Akışkanlar Mekaniği I', dersTuru: 'Zorunlu', ogrenciSayisi: 150, yariyil: 5 }
 ])
 
 // Sinavlar
 const sinavlar = ref([
-  { id: 1, dersId: 1, tarih: '2025-06-09', oturumId: 1, durum: 'Planlandı' },
-  { id: 2, dersId: 2, tarih: '2025-06-09', oturumId: 2, durum: 'Planlandı' },
-  { id: 3, dersId: 4, tarih: '2025-06-10', oturumId: 1, durum: 'Planlandı' },
-  { id: 4, dersId: 5, tarih: '2025-06-10', oturumId: 2, durum: 'Planlandı' },
-  { id: 5, dersId: 7, tarih: '2025-06-11', oturumId: 1, durum: 'Planlandı' },
-  { id: 6, dersId: 9, tarih: '2025-06-10', oturumId: 3, durum: 'Planlandı' },
-  { id: 7, dersId: 11, tarih: '2025-06-12', oturumId: 1, durum: 'Planlandı' },
-  { id: 8, dersId: 3, tarih: '2025-06-09', oturumId: 3, durum: 'Planlandı' }
+  { id: 1, dersId: 2, tarih: '2026-06-10', oturumId: 1, durum: 'Planlandı' },
+  { id: 2, dersId: 3, tarih: '2026-06-10', oturumId: 3, durum: 'Planlandı' },
+  { id: 3, dersId: 6, tarih: '2026-06-11', oturumId: 1, durum: 'Planlandı' }
 ])
 
 // Sinav_Salonlari (Ara Tablo)
 const sinavSalonlari = ref([
-  // Matematik I (id: 1) -> AMF-1 (id: 1)
-  { id: 1, sinavId: 1, derslikId: 1, oturumId: 1, tarih: '2025-06-09' },
-  // Fizik I (id: 2) -> AMF-2 (id: 2)
-  { id: 2, sinavId: 2, derslikId: 2, oturumId: 2, tarih: '2025-06-09' },
-  // YZM 2126 (id: 3) -> AMF-1 (id: 1), Z-01 (id: 3)
-  { id: 3, sinavId: 3, derslikId: 1, oturumId: 1, tarih: '2025-06-10' },
-  { id: 4, sinavId: 3, derslikId: 3, oturumId: 1, tarih: '2025-06-10' }
+  // YMU 201 (id: 1, 80 students) -> Derslik 209 (id 11, cap 60), Derslik 205 (id 1, cap 36)
+  { id: 1, sinavId: 1, derslikId: 11, oturumId: 1, tarih: '2026-06-10' },
+  { id: 2, sinavId: 1, derslikId: 1, oturumId: 1, tarih: '2026-06-10' },
+  // YMU 301 (id: 2, 150 students) -> Derslik 210 (id 12, cap 60), Derslik 310 (id 13, cap 60), Derslik 206 (id 2, cap 36)
+  { id: 3, sinavId: 2, derslikId: 12, oturumId: 3, tarih: '2026-06-10' },
+  { id: 4, sinavId: 2, derslikId: 13, oturumId: 3, tarih: '2026-06-10' },
+  { id: 5, sinavId: 2, derslikId: 2, oturumId: 3, tarih: '2026-06-10' }
 ])
 
 // Gozetmen_Atamalari
 const gozetmenAtamalari = ref([
-  // Matematik I -> Prof. Ahmet (id: 1)
-  { id: 1, sinavSalonId: 1, personelId: 1 },
-  // Fizik I -> Prof. Fatma (id: 5)
-  { id: 2, sinavSalonId: 2, personelId: 5 }
+  // YMU 201 -> Hakan Işık (id 2), Merve Taş (id 3)
+  { id: 1, sinavSalonId: 1, personelId: 2 },
+  { id: 2, sinavSalonId: 2, personelId: 3 }
 ])
 
 // Sistem Logları (Ek İster 2)
 const sistemLoglar = ref([
-  { id: 1, tablo: 'Sinavlar', islemTuru: 'INSERT', kayitId: 1, eskiDeger: null, yeniDeger: 'DersID: 1, Tarih: 2025-06-09, OturumID: 1', kullanici: 'App_Admin', islemTarihi: '2025-05-19 14:22:05', aciklama: 'Matematik I sınavı oluşturuldu.' },
-  { id: 2, tablo: 'Sinav_Salonlari', islemTuru: 'INSERT', kayitId: 1, eskiDeger: null, yeniDeger: 'SinavID: 1, DerslikID: 1', kullanici: 'App_Admin', islemTarihi: '2025-05-19 14:23:44', aciklama: 'Matematik I sınavına AMF-1 salonu atandı.' }
+  { id: 1, tablo: 'Sinavlar', islemTuru: 'INSERT', kayitId: 1, eskiDeger: null, yeniDeger: 'DersID: 2, Tarih: 2026-06-10, OturumID: 1', kullanici: 'App_Admin', islemTarihi: '2026-05-21 14:22:05', aciklama: 'Nesne Yönelimli Programlama sınavı oluşturuldu.' },
+  { id: 2, tablo: 'Sinav_Salonlari', islemTuru: 'INSERT', kayitId: 1, eskiDeger: null, yeniDeger: 'SinavID: 1, DerslikID: 11 & 1', kullanici: 'App_Admin', islemTarihi: '2026-05-21 14:23:44', aciklama: 'YMU 201 sınavına 209 ve 205 salonları atandı.' }
 ])
 
 // ==========================================
@@ -137,13 +152,22 @@ const modalActive = ref({
   sinav: false,
   ders: false,
   derslik: false,
-  personel: false
+  personel: false,
+  gozetmenManuel: false
 })
 
+// Hydration loading state
+const isHydrated = ref(false)
+
+// Manuel Gözetmen Atama State'leri
+const selectedSalonForManual = ref(null)
+const manuelGozetmenError = ref('')
+const manuelGozetmenSuccess = ref('')
+
 // Yeni Kayıt Form Değerleri
-const formSinav = ref({ dersId: '', tarih: '2025-06-10', oturumId: '' })
+const formSinav = ref({ dersId: '', tarih: '2026-06-10', oturumId: '' })
 const formDers = ref({ dersKodu: '', bolumId: '', ad: '', yariyil: 1, ogrenciSayisi: 60, dersTuru: 'Zorunlu' })
-const formDerslik = ref({ kod: '', ad: '', kat: 0, kapasite: 60, tip: 'Sinif' })
+const formDerslik = ref({ kod: '', ad: '', kat: 0, kapasite: 36, tip: 'Sinif' })
 const formPersonel = ref({ unvan: 'Prof. Dr.', bolumId: '', ad: '', soyad: '', email: '' })
 
 // Sınav Hata / Uyarı Mesajları
@@ -152,7 +176,7 @@ const sinavSuccess = ref('')
 
 // Akıllı Salon Hesaplama (Modül 2) Formu
 const hesaplaDersId = ref('')
-const hesaplaTarih = ref('2025-06-10')
+const hesaplaTarih = ref('2026-06-10')
 const hesaplaOturumId = ref('')
 const hesaplaSonuc = ref(null)
 
@@ -181,13 +205,20 @@ function fn_PersonelMusaitMi(personelId, tarih, oturumId) {
   })
   if (atama) return false
 
+  // 3. Bir günde en fazla 4 oturumda görev alabilir kontrolü (Kriter 6)
+  const gunlukGorevler = gozetmenAtamalari.value.filter(ga => {
+    const ss = sinavSalonlari.value.find(s => s.id === ga.sinavSalonId)
+    return ss && ss.tarih === tarih && ga.personelId === personelId
+  })
+  if (gunlukGorevler.length >= 4) return false
+
   return true
 }
 
 // UDF: fn_ArkaArkaOturumSayisi
 function fn_ArkaArkaOturumSayisi(personelId, tarih, oturumId) {
   let sayac = 0
-  let targetOturum = oturumId
+  let targetOturum = oturumId - 1 // Hedef oturumun bir eksiğinden geriye doğru say (İndeks düzeltmesi!)
   
   while (targetOturum > 0) {
     const atandi = gozetmenAtamalari.value.some(ga => {
@@ -220,8 +251,8 @@ function sp_SinavOlusturVeAta(dersId, tarih, oturumId) {
     return false
   }
 
-  // 1. Dönem Çakışması Kontrolü (İŞ KURALI A.1)
-  // Aynı yarıyılda (Örn: 1. Dönem) yer alan zorunlu derslerin sınavları aynı oturuma konulamaz.
+  // 1. Dönem Çakışması Kontrolü (İŞ KURALI A.1 - Kriter 1)
+  // Aynı yarıyılda yer alan zorunlu derslerin sınavları aynı oturuma konulamaz.
   const cakisanSinav = sinavlar.value.find(s => {
     if (s.tarih !== tarih || s.oturumId !== parseInt(oturumId) || s.durum === 'İptal') return false
     const d = dersler.value.find(x => x.id === s.dersId)
@@ -237,19 +268,32 @@ function sp_SinavOlusturVeAta(dersId, tarih, oturumId) {
     return false
   }
 
-  // 2. Günlük Sınav Limiti Kontrolü (İŞ KURALI A.2)
+  // 2. Günlük Sınav Limiti Kontrolü (İŞ KURALI A.2 - Kriter 2 - Kısım 1)
+  // Bir günde aynı yarıyıla ait en fazla 2 sınav planlanabilir.
   const gunlukSinavlar = sinavlar.value.filter(s => {
     if (s.tarih !== tarih || s.durum === 'İptal') return false
     const d = dersler.value.find(x => x.id === s.dersId)
     return d && d.bolumId === ders.bolumId && d.yariyil === ders.yariyil && d.dersTuru === 'Zorunlu'
   })
 
-  let gunlukLimitUyarisi = ''
   if (gunlukSinavlar.length >= 2 && ders.dersTuru === 'Zorunlu') {
-    gunlukLimitUyarisi = `⚠️ UYARI: Bu sınıf/yarıyıl için aynı güne 2'den fazla sınav atanıyor! (İş Kuralı A.2 İhlali Uyarısı)`
+    sinavError.value = `ROLLBACK TETİKLENDİ: Bir yarıyıla ait bir günde en fazla 2 sınav yapılabilir! (Kriter 2 İhlali)`
+    logEkle('Sinavlar', 'ROLLBACK', null, null, `Günlük Sınav Sınırı: ${ders.dersKodu}`, 'Sistem günlük sınav limitini aşan işlemi geri aldı.')
+    return false
   }
 
-  // 3. AKILLI SALON HESAPLAMA (MODÜL 2)
+  // 3. Oturum Boşluğu Kontrolü (Kriter 2 - Kısım 2)
+  // Aynı gün planlanan iki sınav arasında en az bir oturum boşluk olmalıdır.
+  if (gunlukSinavlar.length === 1 && ders.dersTuru === 'Zorunlu') {
+    const digerSinav = gunlukSinavlar[0]
+    if (Math.abs(parseInt(oturumId) - digerSinav.oturumId) < 2) {
+      sinavError.value = `ROLLBACK TETİKLENDİ: Aynı gün yapılan iki sınav arasında en az bir oturum boşluk olmalıdır! (Ardışık Sınav Yasağı)`
+      logEkle('Sinavlar', 'ROLLBACK', null, null, `Ardışık Sınav Engeli: ${ders.dersKodu}`, 'Sistem ardışık sınav yasağını ihlal eden işlemi geri aldı.')
+      return false
+    }
+  }
+
+  // 4. AKILLI SALON HESAPLAMA (MODÜL 2)
   // En verimli salon kombinasyonu, mümkünse aynı katta
   const bosSalonlar = derslikler.value
     .filter(d => d.aktif)
@@ -303,7 +347,7 @@ function sp_SinavOlusturVeAta(dersId, tarih, oturumId) {
   // Log At
   logEkle('Sinavlar', 'INSERT', yeniSinavId, null, `Ders: ${ders.dersKodu}, Salonlar: ${secilenSalonlar.map(s => s.kod).join(', ')}`, 'Yeni sınav ve akıllı salon atamaları başarıyla yapıldı.')
 
-  sinavSuccess.value = `Başarılı: Sınav oluşturuldu ve ${secilenSalonlar.length} salon (${secilenSalonlar.map(s => s.kod).join(', ')}) akıllıca atandı! ${gunlukLimitUyarisi}`
+  sinavSuccess.value = `Başarılı: Sınav oluşturuldu ve ${secilenSalonlar.length} salon (${secilenSalonlar.map(s => s.kod).join(', ')}) akıllıca atandı!`
   
   // Dashboard ve listeleri yenile
   loadDashboardStats()
@@ -368,6 +412,170 @@ function sp_GozetmenAta(sinavId) {
   loadDashboardStats()
 }
 
+// ==========================================
+// MANUEL GÖZETMEN ATAMA & KURAL KONTROLLERİ (TRIGGER SİMÜLASYONU)
+// ==========================================
+
+function openManuelGozetmenModal(sinav, salon) {
+  selectedSalonForManual.value = {
+    sinavId: sinav.sinavId,
+    dersKod: sinav.dersKod,
+    dersAd: sinav.dersAd,
+    tarih: sinav.tarih,
+    oturumId: sinavlar.value.find(x => x.id === sinav.sinavId)?.oturumId,
+    salonId: salon.salonId,
+    salonKod: salon.salonKod,
+    gozetmenId: salon.gozetmenId
+  }
+  manuelGozetmenError.value = ''
+  manuelGozetmenSuccess.value = ''
+  modalActive.value.gozetmenManuel = true
+}
+
+function getPersonelStatusDetails(personelId, tarih, oturumId) {
+  // 1. Mazeret Kontrolü (trg_GozetmenAtama_KuralKontrol - fn_PersonelMusaitMi)
+  const mazeret = personelDurum.value.find(d => 
+    d.personelId === personelId && 
+    d.tarih === tarih && 
+    !d.uygun && 
+    (d.oturumId === null || d.oturumId === oturumId)
+  )
+  if (mazeret) {
+    return {
+      status: 'mazeret',
+      text: `Mazeretli (${mazeret.mazeretTuru})`,
+      class: 'chip-orange',
+      allowed: false
+    }
+  }
+
+  // 2. Zaman Çakışması Kontrolü (Aynı saatte başka salonda görevli mi?)
+  const cakisma = gozetmenAtamalari.value.find(ga => {
+    const ss = sinavSalonlari.value.find(s => s.id === ga.sinavSalonId)
+    // Şu an atadığımız salon haricindeki diğer salonlardaki çakışmaya bakılır
+    return ss && ss.id !== selectedSalonForManual.value?.salonId && ss.tarih === tarih && ss.oturumId === oturumId && ga.personelId === personelId
+  })
+  if (cakisma) {
+    const ss = sinavSalonlari.value.find(s => s.id === cakisma.sinavSalonId)
+    const sinav = sinavlar.value.find(x => x.id === ss.sinavId)
+    const ders = dersler.value.find(x => x.id === sinav?.dersId)
+    return {
+      status: 'clash',
+      text: `Çakışma (${ders ? ders.dersKodu : 'Sınav'} - ${derslikler.value.find(d => d.id === ss.derslikId)?.kod})`,
+      class: 'chip-red',
+      allowed: false
+    }
+  }
+
+  // 3. Arka arkaya 3 oturum kuralı (fn_ArkaArkaOturumSayisi >= 3)
+  const arkaArkaCount = fn_ArkaArkaOturumSayisi(personelId, tarih, oturumId)
+  if (arkaArkaCount >= 3) {
+    return {
+      status: 'consecutive',
+      text: `Arka Arkaya Görev Sınırı (Şu an: ${arkaArkaCount})`,
+      class: 'chip-orange',
+      allowed: false
+    }
+  }
+
+  // 4. Günlük en fazla 4 oturum limiti (Kriter 6)
+  const gunlukGorevler = gozetmenAtamalari.value.filter(ga => {
+    const ss = sinavSalonlari.value.find(s => s.id === ga.sinavSalonId)
+    return ss && ss.tarih === tarih && ga.personelId === personelId
+  })
+  if (gunlukGorevler.length >= 4) {
+    return {
+      status: 'limit',
+      text: 'Günlük 4 Görev Limiti Aşıldı!',
+      class: 'chip-orange',
+      allowed: false
+    }
+  }
+
+  return {
+    status: 'ok',
+    text: 'Müsait',
+    class: 'chip-green',
+    allowed: true
+  }
+}
+
+function sp_GozetmenManuelAta(personelId) {
+  manuelGozetmenError.value = ''
+  manuelGozetmenSuccess.value = ''
+
+  const salon = selectedSalonForManual.value
+  if (!salon) return
+
+  const p = personel.value.find(x => x.id === personelId)
+  if (!p) return
+
+  // Kural kontrollerini çalıştır (T-SQL Trigger Simülasyonu)
+  const status = getPersonelStatusDetails(p.id, salon.tarih, salon.oturumId)
+
+  if (!status.allowed) {
+    manuelGozetmenError.value = `ROLLBACK TETİKLENDİ: Gözetmen Atama Kural İhlali! ${p.unvan} ${p.ad} ${p.soyad} bu salon için uygun değil. Gerekçe: ${status.text}`
+    
+    // Veritabanı loglarına ROLLBACK işleme
+    logEkle('Gozetmen_Atamalari', 'ROLLBACK', null, null, `Manuel Atama Engellendi: Salon ${salon.salonKod} -> ${p.ad} ${p.soyad}`, `Gözetmen tetikleyicisi (trg_GozetmenAtama_KuralKontrol) kısıt ihlali tespit etti ve işlemi geri aldı: ${status.text}`)
+    return
+  }
+
+  // Atamayı yap / güncelle
+  const mevcutAtamaIndex = gozetmenAtamalari.value.findIndex(ga => ga.sinavSalonId === salon.salonId)
+  
+  if (mevcutAtamaIndex !== -1) {
+    const eskiPersId = gozetmenAtamalari.value[mevcutAtamaIndex].personelId
+    const eskiPers = personel.value.find(x => x.id === eskiPersId)
+    gozetmenAtamalari.value[mevcutAtamaIndex].personelId = p.id
+
+    logEkle('Gozetmen_Atamalari', 'UPDATE', gozetmenAtamalari.value[mevcutAtamaIndex].id, `Gözetmen: ${eskiPers?.ad} ${eskiPers?.soyad}`, `Gözetmen: ${p.ad} ${p.soyad}`, `Salon ${salon.salonKod} gözetmeni manuel değiştirildi.`)
+  } else {
+    const yeniId = gozetmenAtamalari.value.length + 1
+    gozetmenAtamalari.value.push({
+      id: yeniId,
+      sinavSalonId: salon.salonId,
+      personelId: p.id
+    })
+
+    logEkle('Gozetmen_Atamalari', 'INSERT', yeniId, null, `Salon: ${salon.salonKod} -> Gözetmen: ${p.ad} ${p.soyad}`, 'Gözetmen manuel atandı.')
+  }
+
+  manuelGozetmenSuccess.value = `Başarılı: ${p.unvan} ${p.ad} ${p.soyad} gözetmeni ${salon.salonKod} salonuna manuel olarak atandı!`
+  triggerToast(`Gözetmen başarıyla manuel atandı: ${p.ad} ${p.soyad}`)
+  loadDashboardStats()
+
+  setTimeout(() => {
+    modalActive.value.gozetmenManuel = false
+  }, 1200)
+}
+
+function gozetmenTemizle(salonId) {
+  const index = gozetmenAtamalari.value.findIndex(ga => ga.sinavSalonId === salonId)
+  if (index !== -1) {
+    const ga = gozetmenAtamalari.value[index]
+    const p = personel.value.find(x => x.id === ga.personelId)
+    gozetmenAtamalari.value.splice(index, 1)
+
+    logEkle('Gozetmen_Atamalari', 'DELETE', ga.id, `Gözetmen: ${p ? p.ad + ' ' + p.soyad : ga.personelId}`, null, 'Sınav salonundan gözetmen kaldırıldı.')
+    triggerToast('Gözetmen ataması kaldırıldı.')
+    loadDashboardStats()
+  }
+}
+
+function saveToLocalStorage() {
+  if (process.client) {
+    localStorage.setItem('stys_sinavlar', JSON.stringify(sinavlar.value))
+    localStorage.setItem('stys_sinav_salonlari', JSON.stringify(sinavSalonlari.value))
+    localStorage.setItem('stys_gozetmen_atamalari', JSON.stringify(gozetmenAtamalari.value))
+    localStorage.setItem('stys_dersler', JSON.stringify(dersler.value))
+    localStorage.setItem('stys_derslikler', JSON.stringify(derslikler.value))
+    localStorage.setItem('stys_personel', JSON.stringify(personel.value))
+    localStorage.setItem('stys_personel_durum', JSON.stringify(personelDurum.value))
+    localStorage.setItem('stys_sistem_loglar', JSON.stringify(sistemLoglar.value))
+  }
+}
+
 // Log Ekleme Fonksiyonu (Ek İster 2)
 function logEkle(tablo, islemTuru, kayitId, eskiDeger, yeniDeger, aciklama) {
   sistemLoglar.value.unshift({
@@ -381,6 +589,7 @@ function logEkle(tablo, islemTuru, kayitId, eskiDeger, yeniDeger, aciklama) {
     islemTarihi: new Date().toISOString().replace('T', ' ').substring(0, 19),
     aciklama
   })
+  saveToLocalStorage()
 }
 
 // Backup Database (Ek İster 3.1)
@@ -412,8 +621,11 @@ const vw_SinavProgrami = computed(() => {
         const gozetmen = gozetmenAtamalari.value.find(ga => ga.sinavSalonId === ss.id)
         const pers = personel.value.find(p => p.id === gozetmen?.personelId)
         return {
+          salonId: ss.id,
+          derslikId: ss.derslikId,
           salonKod: d?.kod || '',
           gozetmen: pers ? `${pers.unvan} ${pers.ad} ${pers.soyad}` : 'Atanmadı',
+          gozetmenId: pers ? pers.id : null,
           kapasite: d?.kapasite || 0
         }
       })
@@ -566,11 +778,19 @@ function login() {
   if (loginUser.value === 'App_Admin' && loginPass.value === 'Admin@2025!Secure') {
     currentRole.value = 'admin'
     isLoggedIn.value = true
+    if (process.client) {
+      localStorage.setItem('stys_is_logged_in', 'true')
+      localStorage.setItem('stys_current_role', 'admin')
+    }
     loadDashboardStats()
     triggerToast('Başarıyla yönetici girişi yapıldı (Tam Yetki).')
   } else if (loginUser.value === 'App_Viewer' && loginPass.value === 'Viewer@2025!ReadOnly') {
     currentRole.value = 'viewer'
     isLoggedIn.value = true
+    if (process.client) {
+      localStorage.setItem('stys_is_logged_in', 'true')
+      localStorage.setItem('stys_current_role', 'viewer')
+    }
     loadDashboardStats()
     triggerToast('Gözetmen girişi yapıldı (Sadece Okuma Yetkisi).')
   } else {
@@ -582,6 +802,10 @@ function logout() {
   isLoggedIn.value = false
   loginUser.value = ''
   loginPass.value = ''
+  if (process.client) {
+    localStorage.removeItem('stys_is_logged_in')
+    localStorage.removeItem('stys_current_role')
+  }
 }
 
 function setLoginRole(role) {
@@ -605,6 +829,9 @@ function triggerToast(msg) {
 function showPage(pageName) {
   activePage.value = pageName
   sidebarOpen.value = false
+  if (process.client) {
+    localStorage.setItem('stys_active_page', pageName)
+  }
 }
 
 // Akıllı Salon Hesaplama Butonu
@@ -724,16 +951,64 @@ function iptalEt(sinavId) {
   }
 }
 
+function databaseSifirla() {
+  if (process.client) {
+    localStorage.clear()
+    window.location.reload()
+  }
+}
+
 // Sayfa yüklendiğinde
 onMounted(() => {
+  if (process.client) {
+    const savedSinavlar = localStorage.getItem('stys_sinavlar')
+    const savedSalonlar = localStorage.getItem('stys_sinav_salonlari')
+    const savedGozetmen = localStorage.getItem('stys_gozetmen_atamalari')
+    const savedDersler = localStorage.getItem('stys_dersler')
+    const savedDerslikler = localStorage.getItem('stys_derslikler')
+    const savedPersonel = localStorage.getItem('stys_personel')
+    const savedPersonelDurum = localStorage.getItem('stys_personel_durum')
+    const savedLogs = localStorage.getItem('stys_sistem_loglar')
+    
+    // Oturum Kalıcılığı (Session Persistence)
+    const savedLoggedIn = localStorage.getItem('stys_is_logged_in')
+    const savedRole = localStorage.getItem('stys_current_role')
+
+    if (savedSinavlar) sinavlar.value = JSON.parse(savedSinavlar)
+    if (savedSalonlar) sinavSalonlari.value = JSON.parse(savedSalonlar)
+    if (savedGozetmen) gozetmenAtamalari.value = JSON.parse(savedGozetmen)
+    if (savedDersler) dersler.value = JSON.parse(savedDersler)
+    if (savedDerslikler) derslikler.value = JSON.parse(savedDerslikler)
+    if (savedPersonel) personel.value = JSON.parse(savedPersonel)
+    if (savedPersonelDurum) personelDurum.value = JSON.parse(savedPersonelDurum)
+    if (savedLogs) sistemLoglar.value = JSON.parse(savedLogs)
+    
+    if (savedLoggedIn === 'true') isLoggedIn.value = true
+    if (savedRole) currentRole.value = savedRole
+
+    // Aktif Sayfa Kalıcılığı (Active Page Tab Persistence)
+    const savedActivePage = localStorage.getItem('stys_active_page')
+    if (savedActivePage) activePage.value = savedActivePage
+
+    // Hidrasyon yükleme bitti
+    isHydrated.value = true
+  }
   loadDashboardStats()
 })
 </script>
 
 <template>
   <div class="stys-app">
+    <!-- HİDRASYON YÜKLEME EKRANI (OTURUM KONTROLÜ) -->
+    <div v-if="!isHydrated" class="loading-overlay">
+      <div class="spinner-card">
+        <div class="spinner"></div>
+        <p style="font-weight: 600; font-size: 0.9rem; letter-spacing: 0.5px;">Giriş Durumu Kontrol Ediliyor...</p>
+      </div>
+    </div>
+
     <!-- LOGIN PANEL -->
-    <div v-if="!isLoggedIn" class="login-overlay">
+    <div v-else-if="!isLoggedIn" class="login-overlay">
       <div class="login-card">
         <div class="login-logo">
           <div class="logo-icon">🎓</div>
@@ -840,6 +1115,7 @@ onMounted(() => {
               <span>SQL SERVER: SinavTakvimDB (3NF)</span>
             </div>
             <button v-if="currentRole === 'admin'" class="btn-backup" @click="sp_VeritabaniYedekle">💾 Veritabanı Yedekle (UDF/SP)</button>
+            <button v-if="currentRole === 'admin'" class="btn-backup" style="border-color: rgba(239, 68, 68, 0.3); color: #f87171;" @click="databaseSifirla">🔄 Verileri Sıfırla (Seed)</button>
           </div>
         </header>
 
@@ -1008,8 +1284,14 @@ onMounted(() => {
                       <div v-if="s.salonlar.length === 0" style="color: var(--text3); font-style: italic;">
                         Salon Atanmamış
                       </div>
-                      <div v-else v-for="sl in s.salonlar" class="salon-goz-badge" style="margin-bottom: 0.3rem;">
-                        🏫 <strong>{{ sl.salonKod }}</strong> ➔ 👤 <span :class="{'no-inv': sl.gozetmen === 'Atanmadı'}">{{ sl.gozetmen }}</span>
+                      <div v-else v-for="sl in s.salonlar" class="salon-goz-badge" style="margin-bottom: 0.3rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                        <span>
+                          🏫 <strong>{{ sl.salonKod }}</strong> ➔ 👤 <span :class="{'no-inv': sl.gozetmen === 'Atanmadı'}">{{ sl.gozetmen }}</span>
+                        </span>
+                        <div v-if="currentRole === 'admin'" style="display: flex; gap: 0.2rem;">
+                          <button class="btn-sm btn-secondary" style="padding: 0.15rem 0.35rem; font-size: 0.65rem;" title="Manuel Gözetmen Seç" @click="openManuelGozetmenModal(s, sl)">✍️ Seç</button>
+                          <button v-if="sl.gozetmen !== 'Atanmadı'" class="btn-sm btn-danger" style="padding: 0.15rem 0.35rem; font-size: 0.65rem;" title="Atamayı Kaldır" @click="gozetmenTemizle(sl.salonId)">✕</button>
+                        </div>
                       </div>
                     </td>
                     <td>
@@ -1342,6 +1624,81 @@ onMounted(() => {
       </div>
     </div>
 
+    <!-- Manuel Gözetmen Seçme Modalı -->
+    <div v-if="modalActive.gozetmenManuel && selectedSalonForManual" class="modal-overlay">
+      <div class="modal" style="width: 750px; max-width: 95vw;">
+        <div class="modal-header">
+          <h3>👤 Gözetmen Ata veya Değiştir (Manuel)</h3>
+          <button @click="modalActive.gozetmenManuel = false">✕</button>
+        </div>
+        <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+          <div class="card" style="background: var(--bg3); border-color: var(--border); margin-bottom: 1rem; padding: 1rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.85rem;">
+              <div><strong>Ders:</strong> {{ selectedSalonForManual.dersKod }} - {{ selectedSalonForManual.dersAd }}</div>
+              <div><strong>Salon:</strong> Sınıf/Amfi {{ selectedSalonForManual.salonKod }}</div>
+              <div><strong>Tarih:</strong> {{ selectedSalonForManual.tarih }}</div>
+              <div><strong>Oturum:</strong> {{ oturumlar.find(o => o.id === selectedSalonForManual.oturumId)?.tanim || 'Sabah-1' }} ({{ oturumlar.find(o => o.id === selectedSalonForManual.oturumId)?.baslangic }}-{{ oturumlar.find(o => o.id === selectedSalonForManual.oturumId)?.bitis }})</div>
+            </div>
+          </div>
+
+          <p style="font-size: 0.8rem; color: var(--text2); margin-bottom: 0.8rem;">
+            Aşağıdaki akademik personel listesinden seçim yapabilirsiniz. Mazeretli veya çakışması olan hocalar için atama yapıldığında veritabanı kural tetikleyicisi (**trg_GozetmenAtama_KuralKontrol**) tetiklenecek ve işlemi **ROLLBACK** ile iptal edecektir.
+          </p>
+
+          <!-- Hata ve Başarı Bildirimleri (Trigger Simülasyonu) -->
+          <div v-if="manuelGozetmenError" class="alert-error" style="margin-bottom: 1rem; font-size: 0.85rem;">
+            {{ manuelGozetmenError }}
+          </div>
+          <div v-if="manuelGozetmenSuccess" class="alert-success" style="margin-bottom: 1rem; font-size: 0.85rem;">
+            {{ manuelGozetmenSuccess }}
+          </div>
+
+          <!-- Personel Grid Listesi -->
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ad Soyad</th>
+                <th>Bölüm</th>
+                <th>Yük Puanı</th>
+                <th>Durum / Kural Kısıtı</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="p in personel" :key="p.id">
+                <td>
+                  <strong>{{ p.unvan }} {{ p.ad }} {{ p.soyad }}</strong>
+                </td>
+                <td>{{ bolumler.find(b => b.id === p.bolumId)?.kod }}</td>
+                <td>
+                  <span class="chip chip-gray" style="font-weight: bold;">
+                    ⚖️ {{ fn_GozetmenYukPuani(p.id) }} Görev
+                  </span>
+                </td>
+                <td>
+                  <span :class="['chip', getPersonelStatusDetails(p.id, selectedSalonForManual.tarih, selectedSalonForManual.oturumId).class]">
+                    {{ getPersonelStatusDetails(p.id, selectedSalonForManual.tarih, selectedSalonForManual.oturumId).text }}
+                  </span>
+                </td>
+                <td>
+                  <button 
+                    class="btn-sm" 
+                    :class="[selectedSalonForManual.gozetmenId === p.id ? 'btn-secondary' : 'btn-primary']"
+                    @click="sp_GozetmenManuelAta(p.id)"
+                  >
+                    {{ selectedSalonForManual.gozetmenId === p.id ? 'Zaten Atanmış' : 'Seç ve Ata' }}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" @click="modalActive.gozetmenManuel = false">Kapat</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Ders Ekleme Modalı -->
     <div v-if="modalActive.ders" class="modal-overlay">
       <div class="modal">
@@ -1524,6 +1881,33 @@ body {
   margin: 0;
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.spinner-card {
+  text-align: center;
+  color: var(--text2);
+}
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(124, 58, 237, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--accent2);
+  animation: spin 1s ease-in-out infinite;
+  margin: 0 auto 1.2rem;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Auth Page */
